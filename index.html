@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangeland Sentinel — Predict Pasture & Water Conflicts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --teal:#0d9488; --dark:#0f172a; --bg:#f8fafc; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--dark); }
+nav { background:white; border-bottom:1px solid #e2e8f0; padding:16px 0; position:sticky; top:0; z-index:10; }
+.nav-inner { max-width:1200px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; }
+.logo { font-weight:800; color:var(--teal); text-decoration:none; font-size:1.3rem; }
+.nav-links a { margin-left:24px; color:var(--dark); text-decoration:none; font-weight:500; }
+.hero { background:linear-gradient(135deg,#0f766e,#14b8a6); color:white; padding:120px 20px; text-align:center; }
+.hero h1 { font-size:clamp(2.8rem,6vw,4.2rem); font-weight:800; margin:0 0 16px; letter-spacing:-0.03em; }
+.hero p { font-size:1.25rem; max-width:680px; margin:0 auto 36px; opacity:0.95; }
+.btn { display:inline-block; background:white; color:#0f766e; padding:16px 36px; border-radius:50px; text-decoration:none; font-weight:600; margin:8px; }
+.btn-outline { background:transparent; color:white; border:2px solid white; }
+.container { max-width:1200px; margin:0 auto; padding:60px 24px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+.card { background:white; padding:32px; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.06); }
+.card h3 { color:var(--teal); margin-top:0; }
+footer { background:#0f172a; color:#94a3b8; text-align:center; padding:40px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">Rangeland Sentinel</a>
+    <div class="nav-links">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/alerts">Alerts</a>
+    </div>
+  </div>
+</nav>
+<div class="hero">
+  <h1>Predict the Clash.<br>Prevent the Loss.</h1>
+  <p>Advanced early-warning system for pasture and water conflicts across Kenya’s rangelands. Media signals + operational data + geospatial risk.</p>
+  <a href="/dashboard" class="btn">Open Risk Dashboard</a>
+  <a href="/alerts" class="btn btn-outline">View Sample Alerts</a>
+</div>
+<div class="container">
+  <div class="grid">
+    <div class="card">
+      <h3>Media Tension Index</h3>
+      <p>Simulated Meltwater-style monitoring of local and regional reporting on grazing disputes, water access, and cattle movement.</p>
+    </div>
+    <div class="card">
+      <h3>Operational Friction</h3>
+      <p>Linear-style task and incident signals from rangers, peace committees, and local administrators.</p>
+    </div>
+    <div class="card">
+      <h3>14-Day Forecasts</h3>
+      <p>Risk scores for specific water points with recommended actions for peace committees and NGOs.</p>
+    </div>
+  </div>
+</div>
+<footer>
+  <p>Built for peace committees and NGOs working in pastoralist counties.</p>
+  <p><a href="https://github.com/5gori/pasture-water-conflict-predictor" style="color:#5eead4;">Star on GitHub</a></p>
+</footer>
+</body>
+</html>
