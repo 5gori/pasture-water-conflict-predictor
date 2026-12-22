@@ -1,0 +1,10 @@
+{
+  "name": "rangeland-sentinel",
+  "version": "1.0.0",
+  "description": "Advanced Pasture & Water Conflict Predictor for East Africa",
+  "scripts": {
+    "predict": "python3 engine/predictor.py"
+  },
+  "keywords": ["conflict-prediction", "pastoralist", "kenya", "peacebuilding", "early-warning"],
+  "license": "MIT"
+}
