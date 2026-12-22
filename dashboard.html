@@ -3,70 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Risk Dashboard — Rangeland Sentinel</title>
+<title>Live Risk Dashboard — Rangeland Sentinel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root { --teal:#0d9488; --teal-dark:#0f766e; --border:#e2e8f0; }
 body { margin:0; font-family:'Inter',system-ui,sans-serif; background:#f8fafc; color:#0f172a; }
-nav { background:white; border-bottom:1px solid #e2e8f0; padding:16px 0; }
-.nav-inner { max-width:1100px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; }
-.logo { font-weight:800; color:#0d9488; text-decoration:none; }
-.container { max-width:1100px; margin:0 auto; padding:32px 24px; }
-.header { margin-bottom:32px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+nav { background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:16px 0; position:sticky; top:0; z-index:10; }
+.nav-inner { max-width:1100px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; }
+.logo { font-weight:800; color:var(--teal); text-decoration:none; font-size:1.25rem; }
+.container { max-width:1100px; margin:0 auto; padding:40px 24px; }
+.header { margin-bottom:36px; }
+.header h1 { margin:0 0 8px; font-size:2.2rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
 .point {
-  background:white; border-radius:16px; padding:24px;
-  box-shadow:0 8px 30px rgba(0,0,0,0.06); border-left:6px solid #0d9488;
+  background:white;
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.06);
+  border-left:6px solid var(--teal);
+  transition:transform 0.25s;
 }
-.point.high { border-left-color:#dc2626; }
-.point.elevated { border-left-color:#f59e0b; }
-.point h3 { margin:0 0 8px; }
-.risk { font-size:2rem; font-weight:800; }
+.point:hover { transform:translateY(-4px); }
+.point.critical { border-left-color:#dc2626; }
+.point.high { border-left-color:#ea580c; }
+.point.elevated { border-left-color:#d97706; }
+.point h3 { margin:0 0 12px; font-size:1.25rem; }
+.risk { font-size:2.4rem; font-weight:800; }
 .risk.critical { color:#dc2626; }
 .risk.high { color:#ea580c; }
 .risk.elevated { color:#d97706; }
 .risk.low { color:#059669; }
-.meta { color:#64748b; font-size:0.9rem; margin-top:8px; }
-button { background:#0d9488; color:white; border:none; padding:12px 20px; border-radius:10px; cursor:pointer; font-weight:600; }
+.badge {
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:0.8rem;
+  font-weight:600;
+  margin-top:8px;
+}
+.badge.critical { background:#fee2e2; color:#991b1b; }
+.badge.high { background:#ffedd5; color:#9a3412; }
+.badge.elevated { background:#fef3c7; color:#92400e; }
+.badge.low { background:#d1fae5; color:#065f46; }
+.meta { color:#64748b; font-size:0.95rem; margin-top:12px; line-height:1.5; }
+button {
+  background:var(--teal);
+  color:white;
+  border:none;
+  padding:14px 28px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:1rem;
+  transition:background 0.2s;
+}
+button:hover { background:var(--teal-dark); }
 </style>
 </head>
 <body>
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Rangeland Sentinel</a>
-    <a href="/" style="color:#0d9488; text-decoration:none;">Home</a>
+    <a href="/" style="color:var(--teal); text-decoration:none; font-weight:500;">Home</a>
   </div>
 </nav>
 <div class="container">
   <div class="header">
     <h1>Live Risk Dashboard</h1>
-    <p>Water points and grazing corridors — updated with fused media + operational signals</p>
+    <p>Fused media tension + operational friction + drought proxy signals for key water points.</p>
   </div>
   <div class="grid" id="points"></div>
-  <p style="margin-top:32px;"><button onclick="refresh()">Refresh Forecasts</button></p>
+  <p style="margin-top:36px;"><button onclick="refresh()">Refresh Forecasts</button></p>
 </div>
 <script>
 const sample = [
-  { name: "Turkwel Corridor", county: "Turkana", risk: 0.81, level: "CRITICAL", action: "Immediate mediation team" },
-  { name: "Baragoi Wells", county: "Samburu", risk: 0.74, level: "HIGH", action: "Increase ranger presence" },
-  { name: "Isiolo-Gotu", county: "Isiolo", risk: 0.62, level: "ELEVATED", action: "Pre-position dialogue teams" },
-  { name: "Baringo Lowlands", county: "Baringo", risk: 0.57, level: "ELEVATED", action: "Monitor closely" },
-  { name: "Laikipia North", county: "Laikipia", risk: 0.41, level: "LOW", action: "Routine monitoring" }
+  { name: "Turkwel Corridor", county: "Turkana", risk: 0.81, level: "CRITICAL", action: "Immediate multi-clan mediation + water point monitoring" },
+  { name: "Baragoi Wells", county: "Samburu", risk: 0.74, level: "HIGH", action: "Increase ranger presence and community dialogue" },
+  { name: "Isiolo-Gotu", county: "Isiolo", risk: 0.62, level: "ELEVATED", action: "Pre-position peace committee teams" },
+  { name: "Baringo Lowlands", county: "Baringo", risk: 0.57, level: "ELEVATED", action: "Heightened monitoring of grazing corridors" },
+  { name: "Laikipia North", county: "Laikipia", risk: 0.41, level: "LOW", action: "Routine patrols and reporting" }
 ];
 function render(data) {
-  const el = document.getElementById('points');
-  el.innerHTML = data.map(p => `
+  document.getElementById('points').innerHTML = data.map(p => `
     <div class="point ${p.level.toLowerCase()}">
       <h3>${p.name}</h3>
-      <div class="risk ${p.level.toLowerCase()}">${(p.risk*100).toFixed(0)}%</div>
-      <div>${p.level} — ${p.county}</div>
+      <div class="risk ${p.level.toLowerCase()}">${(p.risk * 100).toFixed(0)}%</div>
+      <div class="badge ${p.level.toLowerCase()}">${p.level}</div>
+      <div style="margin-top:6px; font-weight:500;">${p.county}</div>
       <div class="meta">${p.action}</div>
     </div>
   `).join('');
 }
 function refresh() {
   sample.forEach(p => {
-    p.risk = Math.max(0.2, Math.min(0.95, p.risk + (Math.random()-0.5)*0.08));
-    p.level = p.risk > 0.75 ? 'CRITICAL' : p.risk > 0.55 ? 'HIGH' : p.risk > 0.35 ? 'ELEVATED' : 'LOW';
+    p.risk = Math.max(0.25, Math.min(0.94, p.risk + (Math.random() - 0.5) * 0.07));
+    p.level = p.risk >= 0.75 ? 'CRITICAL' : p.risk >= 0.55 ? 'HIGH' : p.risk >= 0.35 ? 'ELEVATED' : 'LOW';
   });
   render(sample);
 }
