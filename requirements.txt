@@ -1,0 +1,3 @@
+# Rangeland Sentinel — pure Python 3.8+
+# No external dependencies for the core predictor
+# Future: pandas, scikit-learn, fastapi
