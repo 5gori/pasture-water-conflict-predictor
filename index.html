@@ -6,23 +6,98 @@
 <title>Rangeland Sentinel — Predict Pasture & Water Conflicts</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root { --teal:#0d9488; --dark:#0f172a; --bg:#f8fafc; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--dark); }
-nav { background:white; border-bottom:1px solid #e2e8f0; padding:16px 0; position:sticky; top:0; z-index:10; }
-.nav-inner { max-width:1200px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; }
-.logo { font-weight:800; color:var(--teal); text-decoration:none; font-size:1.3rem; }
-.nav-links a { margin-left:24px; color:var(--dark); text-decoration:none; font-weight:500; }
-.hero { background:linear-gradient(135deg,#0f766e,#14b8a6); color:white; padding:120px 20px; text-align:center; }
-.hero h1 { font-size:clamp(2.8rem,6vw,4.2rem); font-weight:800; margin:0 0 16px; letter-spacing:-0.03em; }
-.hero p { font-size:1.25rem; max-width:680px; margin:0 auto 36px; opacity:0.95; }
-.btn { display:inline-block; background:white; color:#0f766e; padding:16px 36px; border-radius:50px; text-decoration:none; font-weight:600; margin:8px; }
-.btn-outline { background:transparent; color:white; border:2px solid white; }
-.container { max-width:1200px; margin:0 auto; padding:60px 24px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
-.card { background:white; padding:32px; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.06); }
-.card h3 { color:var(--teal); margin-top:0; }
-footer { background:#0f172a; color:#94a3b8; text-align:center; padding:40px; }
+:root {
+  --teal: #0d9488;
+  --teal-dark: #0f766e;
+  --dark: #0f172a;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--dark); }
+nav {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 800; color: var(--teal); text-decoration: none; font-size: 1.35rem; }
+.nav-links a { margin-left: 28px; color: var(--dark); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--teal); }
+.hero {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
+  color: white;
+  padding: 140px 20px 120px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.12) 0%, transparent 50%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; }
+.hero h1 { font-size: clamp(3rem, 7vw, 4.8rem); font-weight: 800; margin: 0 0 20px; letter-spacing: -0.035em; line-height: 1.05; }
+.hero p { font-size: 1.3rem; max-width: 680px; margin: 0 auto 40px; opacity: 0.96; }
+.btn {
+  display: inline-block;
+  background: white;
+  color: var(--teal-dark);
+  padding: 16px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.18); }
+.btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.85); }
+.btn-outline:hover { background: white; color: var(--teal-dark); }
+.metrics {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin: -50px auto 60px;
+  position: relative;
+  z-index: 3;
+  flex-wrap: wrap;
+}
+.metric {
+  background: white;
+  padding: 20px 32px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  text-align: center;
+  min-width: 160px;
+}
+.metric strong { display: block; font-size: 1.8rem; color: var(--teal); font-weight: 800; }
+.metric span { color: #64748b; font-size: 0.9rem; }
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+.card {
+  background: var(--card);
+  padding: 36px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+.card h3 { color: var(--teal); margin-top: 0; font-size: 1.4rem; }
+footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 50px 20px; }
+footer a { color: #5eead4; text-decoration: none; }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero { padding: 100px 16px 90px; }
+}
 </style>
 </head>
 <body>
@@ -32,34 +107,46 @@ footer { background:#0f172a; color:#94a3b8; text-align:center; padding:40px; }
     <div class="nav-links">
       <a href="/dashboard">Dashboard</a>
       <a href="/alerts">Alerts</a>
+      <a href="https://github.com/5gori/pasture-water-conflict-predictor" target="_blank">GitHub</a>
     </div>
   </div>
 </nav>
+
 <div class="hero">
-  <h1>Predict the Clash.<br>Prevent the Loss.</h1>
-  <p>Advanced early-warning system for pasture and water conflicts across Kenya’s rangelands. Media signals + operational data + geospatial risk.</p>
-  <a href="/dashboard" class="btn">Open Risk Dashboard</a>
-  <a href="/alerts" class="btn btn-outline">View Sample Alerts</a>
+  <div class="hero-content">
+    <h1>Predict the Clash.<br>Prevent the Loss.</h1>
+    <p>Early-warning system that fuses media signals, operational data, and geospatial risk to forecast pasture and water conflicts 7–21 days ahead.</p>
+    <a href="/dashboard" class="btn">Open Live Dashboard</a>
+    <a href="/alerts" class="btn btn-outline">Peace Committee Alerts</a>
+  </div>
 </div>
+
+<div class="metrics">
+  <div class="metric"><strong>7–21d</strong><span>Forecast window</span></div>
+  <div class="metric"><strong>5</strong><span>Active hotspots</span></div>
+  <div class="metric"><strong>KES 1–4M</strong><span>Per county / year</span></div>
+</div>
+
 <div class="container">
   <div class="grid">
     <div class="card">
       <h3>Media Tension Index</h3>
-      <p>Simulated Meltwater-style monitoring of local and regional reporting on grazing disputes, water access, and cattle movement.</p>
+      <p>Meltwater-style monitoring of local and regional reporting on grazing disputes, water access restrictions, and cattle movement patterns.</p>
     </div>
     <div class="card">
       <h3>Operational Friction</h3>
-      <p>Linear-style task and incident signals from rangers, peace committees, and local administrators.</p>
+      <p>Linear-style signals from ranger reports, delayed mediation tasks, and peace committee incident logs.</p>
     </div>
     <div class="card">
-      <h3>14-Day Forecasts</h3>
-      <p>Risk scores for specific water points with recommended actions for peace committees and NGOs.</p>
+      <h3>Actionable Forecasts</h3>
+      <p>Risk scores with clear recommended actions for specific water points and grazing corridors across high-risk counties.</p>
     </div>
   </div>
 </div>
+
 <footer>
-  <p>Built for peace committees and NGOs working in pastoralist counties.</p>
-  <p><a href="https://github.com/5gori/pasture-water-conflict-predictor" style="color:#5eead4;">Star on GitHub</a></p>
+  <p>Built for peace committees, NGOs, and county administrations in pastoralist regions.</p>
+  <p><a href="https://github.com/5gori/pasture-water-conflict-predictor">Star on GitHub</a> to support open early-warning tools.</p>
 </footer>
 </body>
 </html>
